@@ -45,4 +45,15 @@ magpie.strings({
     "From your Langfuse project's Settings › API Keys. Traces go to {url}": "Aus Settings › API Keys Ihres Langfuse-Projekts. Traces gehen an {url}",
     "Enter your Langfuse address, such as https://langfuse.example.com": "Geben Sie Ihre Langfuse-Adresse ein, z. B. https://langfuse.example.com",
   },
+  vi: {
+    "Langfuse needs only its host and your project's keys; any other OTLP/HTTP collector takes its address and headers": "Langfuse chỉ cần máy chủ và khóa dự án của bạn; bất kỳ trình thu thập OTLP/HTTP nào khác đều lấy địa chỉ và tiêu đề của nó",
+    "Langfuse host": "Máy chủ Langfuse",
+    "Langfuse Cloud's region, or the address of your own Langfuse": "Khu vực của Langfuse Cloud hoặc địa chỉ Langfuse của riêng bạn",
+    "Cloud EU": "Đám mây EU",
+    "Cloud US": "Đám mây Mỹ",
+    "Self-hosted": "Tự lưu trữ",
+    "Public key": "Khóa công khai",
+    "From your Langfuse project's Settings › API Keys. Traces go to {url}": "Từ Cài đặt > Khóa API của dự án Langfuse của bạn. Dấu vết đi đến {url}",
+    "Enter your Langfuse address, such as https://langfuse.example.com": "Nhập địa chỉ Langfuse của bạn, chẳng hạn như https://langfuse.example.com",
+  },
 });

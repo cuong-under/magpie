@@ -16,9 +16,12 @@ func TestPick(t *testing.T) {
 		{"system", "", "en"},
 		{"system", "ja-JP", "ja"},
 		{"", "de_AT.UTF-8", "de"},
+		{"system", "vi-VN", "vi"},
+		{"", "vi_VN.UTF-8", "vi"},
 		{"system", "zh-Hant-TW", "zh-TW"},
 		{"", "zh_HK", "zh-TW"},
 		{"system", "zh-Hans-HK", "zh"},
+		{"vi", "en-US", "vi"},
 		{"bogus", "fr-FR", "en"},
 	} {
 		if got := Pick(c.pref, func() string { return c.sys }); got != c.want {

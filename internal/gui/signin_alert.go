@@ -71,6 +71,14 @@ func signInText(lang string, a provider.SignInAlert, now time.Time) (title, body
 			return title, fmt.Sprintf("Die Anmeldung endet in %d Tagen – zum erneuten Anmelden klicken", n)
 		}
 		return title, "Abgemeldet – zum erneuten Anmelden klicken"
+	case "vi":
+		if n == 1 {
+			return title, "Đăng nhập sẽ hết hạn sau 1 ngày — bấm để đăng nhập lại"
+		}
+		if n > 0 {
+			return title, fmt.Sprintf("Đăng nhập sẽ hết hạn sau %d ngày — bấm để đăng nhập lại", n)
+		}
+		return title, "Đã đăng xuất — bấm để đăng nhập lại"
 	}
 	if n == 1 {
 		return title, "Sign-in ends in 1 day — click to sign in again"
