@@ -28,7 +28,7 @@ const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
 const assets = path.resolve(__dirname, "../assets");
-const names = { en: "English", zh: "简体中文", "zh-TW": "繁體中文", ja: "日本語", de: "Deutsch" };
+const names = { en: "English", zh: "简体中文", "zh-TW": "繁體中文", ja: "日本語", de: "Deutsch", vi: "Tiếng Việt" };
 const appearance = { en: "Appearance", zh: "外观", "zh-TW": "外觀", ja: "外観", de: "Darstellung" };
 const system = { en: "System", zh: "跟随系统", "zh-TW": "跟隨系統", ja: "システム", de: "System" };
 // the rows whose name says enough, found by the control they hold
@@ -64,7 +64,7 @@ function serve(lang, posted, st) {
 }
 
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
-  for (const lang of ["en", "zh", "zh-TW", "ja", "de"]) for (const width of [1000, 440]) {
+  for (const lang of ["en", "zh", "zh-TW", "ja", "de", "vi"]) for (const width of [1000, 440]) {
     test(`${engine} ${lang} ${width}px: Settings → General says each name alone where it says enough, Language one menu`, async (t) => {
       const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
       t.after(() => browser.close());
@@ -141,7 +141,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       await items.first().waitFor();
       assert.equal(await pick.getAttribute("aria-expanded"), "true");
       const menu = await items.evaluateAll((bs) => bs.map((b) => ({ name: b.querySelector(".pm-name").textContent, on: b.classList.contains("on"), inside: b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().left >= 0 })));
-      assert.deepEqual(menu.map((m) => m.name), [system[lang], "English", "简体中文", "繁體中文", "日本語", "Deutsch"]);
+      assert.deepEqual(menu.map((m) => m.name), [system[lang], "English", "简体中文", "繁體中文", "日本語", "Deutsch", "Tiếng Việt"]);
       assert.deepEqual(menu.filter((m) => m.on).map((m) => m.name), [names[lang]]);
       assert.ok(menu.every((m) => m.inside), `the menu runs off the window: ${JSON.stringify(menu)}`);
       // pick another language: saved, and the page drawn in it

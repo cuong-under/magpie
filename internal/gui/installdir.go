@@ -69,6 +69,14 @@ var installText = map[string]installWords{
 		failed:    "magpie kann nicht in %s installiert werden: %v",
 		keep:      "Nach der Installation können Sie %s löschen.",
 	},
+	"vi": {
+		title: "magpie", ask: "Cài magpie vào thư mục này?", install: "Cài đặt", change: "Đổi…",
+		pick:      "Chọn nơi cài magpie",
+		admin:     "Chỉ quản trị viên mới có thể ghi vào %s. magpie được cài riêng cho bạn và tự cập nhật, hãy chọn một thư mục của riêng bạn.",
+		downloads: "Tải xuống thường nằm trong %s. Hãy chọn thư mục khác.",
+		failed:    "Không thể cài magpie vào %s: %v",
+		keep:      "Sau khi cài magpie, bạn có thể xóa %s.",
+	},
 }
 
 // installWordsFor is the dialog's words in lang (trayLang's), English

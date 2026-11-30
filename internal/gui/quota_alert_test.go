@@ -30,6 +30,9 @@ func TestAlertText(t *testing.T) {
 		{"de", w, false, "Claude Code · a@b.c", "5 Stunden: 82,3% verbraucht, Zurücksetzung um 14:30"},
 		{"de", w, true, "Claude Code · a@b.c", "5 Stunden: 17,7% übrig, Zurücksetzung um 14:30"},
 		{"de", b, false, "DeepSeek", "Guthaben auf ¥4.20 gesunken (Warnschwelle 5)"},
+		{"vi", w, false, "Claude Code · a@b.c", "5 giờ: đã dùng 82.3%, đặt lại 14:30"},
+		{"vi", w, true, "Claude Code · a@b.c", "5 giờ: còn 17.7%, đặt lại 14:30"},
+		{"vi", b, false, "DeepSeek", "Balance down to ¥4.20 (alert at 5)"},
 	} {
 		title, body := alertText(c.lang, c.a, 5, c.left, now)
 		if title != c.title || body != c.body {
@@ -81,6 +84,8 @@ func TestReminderText(t *testing.T) {
 		{"zh-TW", c, "2 張重置卡尚未使用，將於 明天 14:30 過期"},
 		{"ja", c, "未使用のリセット 2 回分が 明日 14:30 に期限切れになります"},
 		{"de", c, "2 ungenutzte Resets verfallen morgen um 14:30"},
+		{"vi", r, "7 ngày: còn 55%, đặt lại ngày mai 14:30 — dùng trước lúc đó nhé"},
+		{"vi", c, "2 lượt đặt lại chưa dùng, hết hạn ngày mai 14:30"},
 	} {
 		title, body := alertText(x.lang, x.a, 0, true, now)
 		if title != "Codex · a@b.c" || body != x.body {

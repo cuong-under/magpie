@@ -96,7 +96,7 @@ type Settings struct {
 	// in Unix milliseconds, 0 for none. The picture itself is the file
 	// WallpaperPath, set and removed on its own route.
 	Wallpaper int64  `json:"wallpaper,omitempty"`
-	Lang      string `json:"lang,omitempty"` // system | en | zh
+	Lang      string `json:"lang,omitempty"` // system | en | zh | zh-TW | ja | de | vi
 	Tray      string `json:"tray,omitempty"` // what clicking the tray icon opens: panel | window
 	// PanelShortcut is the key combination that opens the tray's quick
 	// panel from any app (ben hanks on Discord), as Wails names it
@@ -1811,7 +1811,7 @@ func (s Settings) TrayCostIn() string {
 // Themes and Langs are the accepted values, in the order the UI offers them.
 var (
 	Themes     = []string{"system", "light", "dark"}
-	Langs      = []string{"system", "en", "zh", "zh-TW", "ja", "de"}
+	Langs      = []string{"system", "en", "zh", "zh-TW", "ja", "de", "vi"}
 	Trays      = []string{"panel", "window"}
 	Currencies = []string{"usd", "cny", CurrencyByProvider}
 	// TotalCurrencies are TotalCurrency's values, "" being usd.

@@ -171,6 +171,41 @@ func alertClockDe(at, now time.Time) string {
 	return at.Format("2.1. um 15:04")
 }
 
+// alertWindowVi is a window's name in Vietnamese, as alertWindowZh.
+func alertWindowVi(name string) string {
+	if m := hoursName.FindStringSubmatch(name); m != nil {
+		return m[1] + " giờ"
+	}
+	if m := daysName.FindStringSubmatch(name); m != nil {
+		return m[1] + " ngày"
+	}
+	switch name {
+	case "Weekly":
+		return "Hàng tuần"
+	case "Monthly":
+		return "Hàng tháng"
+	case "Daily":
+		return "Hàng ngày"
+	}
+	return name
+}
+
+// alertClockVi is provider.ResetClock in Vietnamese.
+func alertClockVi(at, now time.Time) string {
+	loc := settings.Location()
+	at, now = at.In(loc), now.In(loc)
+	day := func(t time.Time) time.Time { y, m, d := t.Date(); return time.Date(y, m, d, 0, 0, 0, 0, loc) }
+	switch days := int(math.Round(day(at).Sub(day(now)).Hours() / 24)); {
+	case days <= 0:
+		return at.Format("15:04")
+	case days == 1:
+		return "ngày mai " + at.Format("15:04")
+	case days < 7:
+		return [...]string{"CN", "Th 2", "Th 3", "Th 4", "Th 5", "Th 6", "Th 7"}[at.Weekday()] + " " + at.Format("15:04")
+	}
+	return fmt.Sprintf("%d thg %d %s", at.Day(), at.Month(), at.Format("15:04"))
+}
+
 // alertText is a usage alert as a notification says it, in the language
 // (en, zh, zh-TW, ja or de): the card, and what reached the line. left says a
 // window by how much of it is left, as the Usage page does when set to.
@@ -242,6 +277,16 @@ func alertText(lang string, a provider.QuotaAlert, bal float64, left bool, now t
 		}
 		return title, body
 	}
+	if lang == "vi" {
+		body = fmt.Sprintf("%s: đã dùng %s", alertWindowVi(a.Window), pct)
+		if left {
+			body = fmt.Sprintf("%s: còn %s", alertWindowVi(a.Window), pct)
+		}
+		if a.ResetsAt != nil {
+			body += ", đặt lại " + alertClockVi(*a.ResetsAt, now)
+		}
+		return title, body
+	}
 	body = fmt.Sprintf("%s: %s used", a.Window, pct)
 	if left {
 		body = fmt.Sprintf("%s: %s left", a.Window, pct)
@@ -269,6 +314,11 @@ func reminderText(lang string, a provider.QuotaAlert, now time.Time) string {
 			return fmt.Sprintf("未使用のリセット %d 回分が %s に期限切れになります", a.Credits, alertClockJa(at, now))
 		case "de":
 			return fmt.Sprintf("%d ungenutzte Resets verfallen %s", a.Credits, alertClockDe(at, now))
+		case "vi":
+			if a.Credits == 1 {
+				return "1 lượt đặt lại chưa dùng, hết hạn " + alertClockVi(at, now)
+			}
+			return fmt.Sprintf("%d lượt đặt lại chưa dùng, hết hạn %s", a.Credits, alertClockVi(at, now))
 		}
 		if a.Credits == 1 {
 			return "1 reset unused, expiring " + provider.ResetClock(at, now)
@@ -285,6 +335,8 @@ func reminderText(lang string, a provider.QuotaAlert, now time.Time) string {
 		return fmt.Sprintf("%s枠が %s 残っています、%s にリセット", alertWindowJa(a.Window), pct, alertClockJa(at, now))
 	case "de":
 		return fmt.Sprintf("%s: noch %s übrig, Zurücksetzung %s", alertWindowDe(a.Window), strings.Replace(pct, ".", ",", 1), alertClockDe(at, now))
+	case "vi":
+		return fmt.Sprintf("%s: còn %s, đặt lại %s — dùng trước lúc đó nhé", alertWindowVi(a.Window), pct, alertClockVi(at, now))
 	}
 	return fmt.Sprintf("%s: %s left, renews %s — use it before then", a.Window, pct, provider.ResetClock(at, now))
 }
